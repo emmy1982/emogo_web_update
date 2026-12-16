@@ -18,6 +18,17 @@
     box-sizing: border-box;
 }
 
+:root {
+    --content-max: 1440px;
+}
+
+/* Contenedor interior: limita el ancho del contenido manteniendo
+   fondos y bandas a pantalla completa */
+.section-inner {
+    width: min(100%, var(--content-max));
+    margin-inline: auto;
+}
+
 body {
     background: var(--bg-color-2);
     /* background: var(--bg-color); */
@@ -735,6 +746,16 @@ strong {
 /* ================== PORTFOLIO ================== */
 .portfolio {
     padding: 8rem 4rem;
+}
+
+@media (min-width: 1600px) {
+    .portfolio > *,
+    .facil > *,
+    .precios > *,
+    .faq > * {
+        width: min(100%, var(--content-max));
+        margin-inline: auto;
+    }
 }
 
 .item-overlay .text-small {
@@ -1748,87 +1769,92 @@ ul.politicas li::before {
 /* ---------- GALERÍA DE PROYECTOS (formato tarjetas ampliable) ---------- */
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-top: 4rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+    margin-top: 3rem;
 }
 
 .project-card {
     position: relative;
-    height: 370px;
-    overflow: hidden;
-    border-radius: 15px;
+    min-width: 0;
+    overflow: visible;
     cursor: pointer;
     color: inherit;
     text-decoration: none;
-    background: #fff;
-    box-shadow: 0 4px 16px rgba(0, 0, 30, 0.08);
+    background: transparent;
+    box-shadow: none;
     display: flex;
     flex-direction: column;
-    transition: transform 0.6s var(--ease-out-expo), box-shadow 0.6s var(--ease-out-expo);
+    transition: transform 0.5s var(--ease-out-expo);
 }
 
 .project-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px);
+    box-shadow: none;
 }
 
 .project-media {
     position: relative;
+    width: 100%;
+    aspect-ratio: 5 / 4;
     overflow: hidden;
-    aspect-ratio: 4 / 3;
+    border-radius: 30px;
+    background: #d8d5cf;
 }
 
 .project-media img {
+    display: block;
     width: 100%;
-    height: 300px;
+    height: 100%;
     object-fit: cover;
-    filter: brightness(0.85);
-    transition: transform 1.5s var(--ease-out-expo), filter 0.8s ease;
+    filter: brightness(0.88);
+    transition: transform 1.2s var(--ease-out-expo), filter 0.8s ease;
 }
 
 .project-card:hover .project-media img {
-    transform: scale(1.08);
+    transform: scale(1.04);
     filter: brightness(1);
 }
 
 .project-footer {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     gap: 1rem;
-    padding: 1.5rem 1.8rem;
-    background: #fff;
+    padding: 1.35rem 0.35rem 0;
+    background: transparent;
 }
 
 .project-text h4 {
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    font-weight: 700;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: -0.04em;
-    color: black;
-    margin-bottom: 0.3rem;
+    letter-spacing: 0.12em;
+    color: #77746e;
+    margin-bottom: 0.65rem;
 }
 
 .project-text p {
-    font-family: var(--font-body);
-    font-size: 0.95rem;
-    color: var(--text-secondary);
-    line-height: 1.45;
-    letter-spacing: -0.02em;
+    font-family: var(--font-heading);
+    font-size: clamp(1.2rem, 1.65vw, 1.65rem);
+    font-weight: 500;
+    color: #171717;
+    line-height: 1.3;
+    letter-spacing: -0.045em;
 }
 
 .project-arrow {
     flex: 0 0 auto;
-    width: 2rem;
-    height: 2rem;
-    color: black;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 1.3rem;
+    color: #171717;
     transition: transform 0.5s var(--ease-out-expo), color 0.4s ease;
 }
 
 .project-card:hover .project-arrow {
-    transform: translate(6px, -6px);
+    transform: translate(4px, -4px);
     color: var(--text-secondary);
 }
 
@@ -2240,7 +2266,20 @@ ul.politicas li::before {
 
     .projects-grid {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 2rem;
+    }
+
+    .project-media {
+        aspect-ratio: 4 / 3;
+        border-radius: 22px;
+    }
+
+    .project-footer {
+        padding: 1rem 0.2rem 0;
+    }
+
+    .project-text p {
+        font-size: 1.25rem;
     }
 
     .facil {
@@ -2532,7 +2571,87 @@ ul.politicas li::before {
 
 @media (max-width: 1024px) {
     .facil-cta {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .facil-cta-izquierda,
+    .facil-cta-derecha {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .facil-cta-izquierda {
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 768px) {
+    .facil-cta {
+        width: 100%;
+        padding: 1.5rem;
+        gap: 1.75rem;
+        border-radius: 28px;
+    }
+
+    .facil-cta-izquierda {
+        gap: 1.15rem;
+    }
+
+    .facil-cta-text,
+    .facil-cta-derecha,
+    .emogo-chat,
+    .emogo-chat__card {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .facil-cta-text h3 {
+        font-size: clamp(1.55rem, 7vw, 1.9rem);
+        overflow-wrap: break-word;
+    }
+
+    .facil-cta-text p {
+        font-size: 1rem;
+        line-height: 1.55;
+    }
+
+    .facil-cta .btn-wa {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        padding: 1rem 0.9rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.35;
+        font-size: 0.9rem;
+    }
+
+    .precios-nota {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    letter-spacing: -0.02em;
+    margin-top: 4rem;
+}
+
+    .facil-garantia {
+        overflow-wrap: anywhere;
+    }
+
+    .emogo-chat__card {
+        padding: 1.1rem 0.9rem 0.9rem;
+        border-radius: 22px;
+    }
+
+    .emogo-chat__msg {
+        max-width: 94%;
+        min-width: 0;
+        padding: 0.7rem 0.8rem;
+        font-size: 0.9rem;
+        overflow-wrap: anywhere;
     }
 }
 
