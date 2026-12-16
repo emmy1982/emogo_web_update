@@ -2593,6 +2593,11 @@ ul.politicas li::before {
         border-radius: 28px;
     }
 
+    .section-header {
+    align-items: center;
+    padding-top: 2.5rem;
+}
+
     .facil-cta-izquierda {
         gap: 1.15rem;
     }
