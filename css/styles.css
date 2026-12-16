@@ -1724,20 +1724,22 @@ ul.politicas li::before {
 
 /* ---------- Botón WhatsApp secundario en hero ---------- */
 .btn-hero-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     margin-left: 1rem;
     background: white;
     border-color: white;
     color: #161618;
     font-weight: 900;
-    font-size: px;
-    letter-spacing: -0.5px;
+    white-space: nowrap;
 }
 
 .btn-hero-wa svg {
     width: 1.3rem;
     height: 1.3rem;
-    vertical-align: -0.22em;
-    margin-left: 0.5rem;
+    flex: 0 0 auto;
+    margin-left: 0;
     color: rgb(45, 180, 45);
 }
 
@@ -2262,6 +2264,9 @@ ul.politicas li::before {
 
     .btn-hero-wa {
         margin-left: 0;
+        font-size: 0.82rem;
+        letter-spacing: 0.02em;
+        padding: 0.9rem 1.4rem;
     }
 
     .projects-grid {
